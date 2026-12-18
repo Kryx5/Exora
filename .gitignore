@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+build/
+builddir/
+_build/
+dist/
+.flatpak-builder/
+repo/
+*.egg-info/
+.venv/
+
+# Local tool files, never published
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+AGENTS.md

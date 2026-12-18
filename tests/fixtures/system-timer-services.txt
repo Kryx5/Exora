@@ -1,0 +1,147 @@
+Id=anacron.service
+Description=Run anacron jobs
+ActiveState=inactive
+SubState=dead
+UnitFileState=enabled
+ExecStart={ path=/usr/sbin/anacron ; argv[]=/usr/sbin/anacron -d -q $ANACRON_ARGS ; ignore_errors=no ; start_time=[Wed 2026-12-02 00:29:26 UTC] ; stop_time=[Wed 2026-12-02 00:34:26 UTC] ; pid=1786 ; code=exited ; status=0 }
+
+Id=apport-autoreport.service
+Description=Process error reports when automatic reporting is enabled
+ActiveState=inactive
+SubState=dead
+UnitFileState=static
+ExecStart={ path=/usr/share/apport/whoopsie-upload-all ; argv[]=/usr/share/apport/whoopsie-upload-all --timeout 20 ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+
+Id=apt-daily.service
+Description=Daily apt download activities
+ActiveState=inactive
+SubState=dead
+UnitFileState=static
+ExecStart={ path=/usr/lib/apt/apt.systemd.daily ; argv[]=/usr/lib/apt/apt.systemd.daily update ; ignore_errors=no ; start_time=[Wed 2026-12-02 01:12:17 UTC] ; stop_time=[Wed 2026-12-02 01:12:27 UTC] ; pid=34823 ; code=exited ; status=0 }
+
+Id=apt-daily-upgrade.service
+Description=Daily apt upgrade and clean activities
+ActiveState=inactive
+SubState=dead
+UnitFileState=static
+ExecStart={ path=/usr/lib/apt/apt.systemd.daily ; argv[]=/usr/lib/apt/apt.systemd.daily install ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+
+Id=cups.service
+Description=CUPS Scheduler
+ActiveState=active
+SubState=running
+UnitFileState=enabled
+ExecStart={ path=/usr/sbin/cupsd ; argv[]=/usr/sbin/cupsd -l ; ignore_errors=no ; start_time=[Wed 2026-12-02 01:25:52 UTC] ; stop_time=[n/a] ; pid=40212 ; code=(null) ; status=0/0 }
+
+Id=dpkg-db-backup.service
+Description=Daily dpkg database backup service
+ActiveState=inactive
+SubState=dead
+UnitFileState=static
+ExecStart={ path=/usr/libexec/dpkg/dpkg-db-backup ; argv[]=/usr/libexec/dpkg/dpkg-db-backup ; ignore_errors=no ; start_time=[Wed 2026-12-02 00:29:26 UTC] ; stop_time=[Wed 2026-12-02 00:29:26 UTC] ; pid=1794 ; code=exited ; status=0 }
+
+Id=e2scrub_all.service
+Description=Online ext4 Metadata Check for All Filesystems
+ActiveState=inactive
+SubState=dead
+UnitFileState=static
+ExecStart={ path=/sbin/e2scrub_all ; argv[]=/sbin/e2scrub_all ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+
+Id=fstrim.service
+Description=Discard unused blocks on filesystems from /etc/fstab
+ActiveState=inactive
+SubState=dead
+UnitFileState=static
+ExecStart={ path=/sbin/fstrim ; argv[]=/sbin/fstrim --listed-in /etc/fstab:/proc/self/mountinfo --verbose --quiet-unsupported ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+
+Id=fwupd-refresh.service
+Description=Refresh fwupd metadata and update motd
+ActiveState=inactive
+SubState=dead
+UnitFileState=static
+ExecStart={ path=/usr/bin/fwupdmgr ; argv[]=/usr/bin/fwupdmgr refresh ; ignore_errors=no ; start_time=[Wed 2026-12-02 01:02:33 UTC] ; stop_time=[Wed 2026-12-02 01:02:34 UTC] ; pid=31554 ; code=exited ; status=2 }
+
+Id=logrotate.service
+Description=Rotate log files
+ActiveState=inactive
+SubState=dead
+UnitFileState=static
+ExecStart={ path=/usr/sbin/logrotate ; argv[]=/usr/sbin/logrotate /etc/logrotate.conf ; ignore_errors=no ; start_time=[Wed 2026-12-02 01:25:52 UTC] ; stop_time=[Wed 2026-12-02 01:25:52 UTC] ; pid=40199 ; code=exited ; status=0 }
+
+Id=man-db.service
+Description=Daily man-db regeneration
+ActiveState=inactive
+SubState=dead
+UnitFileState=static
+ExecStart={ path=/usr/bin/install ; argv[]=/usr/bin/install -d -o man -g man -m 0755 /var/cache/man ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+ExecStart={ path=/usr/bin/mandb ; argv[]=/usr/bin/mandb --quiet ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+
+Id=motd-news.service
+Description=Message of the Day
+ActiveState=inactive
+SubState=dead
+UnitFileState=static
+ExecStart={ path=/etc/update-motd.d/50-motd-news ; argv[]=/etc/update-motd.d/50-motd-news --force ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+
+Id=snapd.snap-repair.service
+Description=Automatically fetch and run repair assertions
+ActiveState=inactive
+SubState=dead
+UnitFileState=static
+ExecStart={ path=/usr/lib/snapd/snap-repair ; argv[]=/usr/lib/snapd/snap-repair run ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+
+Id=sysstat-collect.service
+Description=system activity accounting tool
+ActiveState=inactive
+SubState=dead
+UnitFileState=static
+ExecStart={ path=/usr/libexec/sysstat/sa1 ; argv[]=/usr/libexec/sysstat/sa1 1 1 ; ignore_errors=no ; start_time=[Wed 2026-12-02 01:40:00 UTC] ; stop_time=[Wed 2026-12-02 01:40:00 UTC] ; pid=45508 ; code=exited ; status=0 }
+
+Id=sysstat-rotate.service
+Description=system activity accounting tool
+ActiveState=inactive
+SubState=dead
+UnitFileState=static
+ExecStart={ path=/usr/libexec/sysstat/sa1 ; argv[]=/usr/libexec/sysstat/sa1 --rotate ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+
+Id=sysstat-summary.service
+Description=Generate a daily summary of process accounting
+ActiveState=inactive
+SubState=dead
+UnitFileState=static
+ExecStart={ path=/usr/libexec/sysstat/sa2 ; argv[]=/usr/libexec/sysstat/sa2 -A ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+
+Id=tpm-udev.service
+Description=Handle dynamically added tpm devices
+ActiveState=inactive
+SubState=dead
+UnitFileState=static
+ExecStart={ path=systemd-tmpfiles ; argv[]=systemd-tmpfiles --create tpm-udev.conf ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+
+Id=ua-timer.service
+Description=Ubuntu Pro Timer for running repeated jobs
+ActiveState=inactive
+SubState=dead
+UnitFileState=static
+ExecStart={ path=/usr/bin/python3 ; argv[]=/usr/bin/python3 /usr/lib/ubuntu-advantage/timer.py ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+
+Id=update-notifier-download.service
+Description=Download data for packages that failed at package install time
+ActiveState=inactive
+SubState=dead
+UnitFileState=static
+ExecStart={ path=/usr/lib/update-notifier/package-data-downloader ; argv[]=/usr/lib/update-notifier/package-data-downloader ; ignore_errors=no ; start_time=[Wed 2026-12-02 00:34:26 UTC] ; stop_time=[Wed 2026-12-02 00:34:26 UTC] ; pid=11530 ; code=exited ; status=0 }
+
+Id=update-notifier-motd.service
+Description=Check to see whether there is a new version of Ubuntu available
+ActiveState=inactive
+SubState=dead
+UnitFileState=static
+ExecStart={ path=/usr/lib/ubuntu-release-upgrader/release-upgrade-motd ; argv[]=/usr/lib/ubuntu-release-upgrader/release-upgrade-motd ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+
+Id=whoopsie.service
+Description=Service uploading crash reports to the Ubuntu Error Tracker
+ActiveState=inactive
+SubState=dead
+UnitFileState=static
+ExecStart={ path=/usr/bin/whoopsie ; argv[]=/usr/bin/whoopsie -f --no-polling ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }

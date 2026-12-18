@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Exora
+GenericName=Startup Manager
+Comment=Choose which apps and services start automatically
+Exec=@LAUNCHER@
+Icon=io.github.Kryx5.Exora
+Terminal=false
+Categories=GNOME;GTK;Settings;
+Keywords=autostart;startup;boot;login;services;systemd;background;extensions;timers;cron;scheduled;Exora;
+StartupNotify=true

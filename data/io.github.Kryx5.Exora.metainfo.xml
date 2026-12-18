@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: CC0-1.0 -->
+<component type="desktop-application">
+  <id>io.github.Kryx5.Exora</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+
+  <name>Exora</name>
+  <summary>Take charge of what starts at login</summary>
+  <developer id="io.github.kryx5">
+    <name>Kryx5</name>
+  </developer>
+
+  <description>
+    <p>
+      Exora shows everything that starts on its own when you turn on the computer or log in,
+      and lets you choose what keeps starting.
+    </p>
+    <p>It sorts what it finds into five tabs:</p>
+    <ul>
+      <li>Apps that open when you log in</li>
+      <li>GNOME Shell extensions</li>
+      <li>Services that start when the computer boots</li>
+      <li>Background programs that run while you are logged in</li>
+      <li>Scheduled tasks, such as timers and cron jobs</li>
+    </ul>
+    <p>
+      You can switch items on and off, add an app or a command to start at login, remove
+      entries you added, and search all tabs at once. Ubuntu's own items are marked and hidden
+      by default. Exora asks before a change that could break sound, input or remote access,
+      and removed entries go to the Trash.
+    </p>
+  </description>
+
+  <launchable type="desktop-id">io.github.Kryx5.Exora.desktop</launchable>
+
+  <url type="homepage">https://github.com/Kryx5/Exora</url>
+  <url type="bugtracker">https://github.com/Kryx5/Exora/issues</url>
+  <url type="vcs-browser">https://github.com/Kryx5/Exora</url>
+
+  <content_rating type="oars-1.1"/>
+
+  <requires>
+    <display_length compare="ge">360</display_length>
+  </requires>
+  <supports>
+    <control>keyboard</control>
+    <control>pointing</control>
+  </supports>
+
+  <branding>
+    <color type="primary" scheme_preference="light">#ffdcc8</color>
+    <color type="primary" scheme_preference="dark">#6e1c06</color>
+  </branding>
+
+  <screenshots>
+    <screenshot type="default">
+      <caption>Apps that open when you log in</caption>
+      <image type="source" width="900" height="640">https://raw.githubusercontent.com/Kryx5/Exora/main/data/screenshots/apps.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Services that start at boot, with how long each one takes</caption>
+      <image type="source" width="900" height="640">https://raw.githubusercontent.com/Kryx5/Exora/main/data/screenshots/services.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Details and a warning before a risky change</caption>
+      <image type="source" width="900" height="640">https://raw.githubusercontent.com/Kryx5/Exora/main/data/screenshots/details.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>GNOME Shell extensions</caption>
+      <image type="source" width="900" height="640">https://raw.githubusercontent.com/Kryx5/Exora/main/data/screenshots/extensions.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Scheduled tasks</caption>
+      <image type="source" width="900" height="640">https://raw.githubusercontent.com/Kryx5/Exora/main/data/screenshots/scheduled.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Search across all tabs</caption>
+      <image type="source" width="900" height="640">https://raw.githubusercontent.com/Kryx5/Exora/main/data/screenshots/search.png</image>
+    </screenshot>
+  </screenshots>
+
+  <releases>
+    <release version="1.2.0" date="2026-12-17">
+      <description>
+        <p>
+          Warns you when an app you turned off still starts through a service, for example
+          an app's tray icon and its background service, and shows what else to turn off.
+        </p>
+      </description>
+    </release>
+    <release version="1.1.0" date="2026-12-02">
+      <description>
+        <p>Adds the Extensions and Scheduled tabs, and search across all tabs.</p>
+      </description>
+    </release>
+    <release version="1.0.0" date="2026-12-01">
+      <description>
+        <p>First release, with the Apps, Services and Background tabs.</p>
+      </description>
+    </release>
+  </releases>
+</component>

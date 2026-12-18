@@ -1,0 +1,47 @@
+Id=notes-sync-on-exit.service
+Names=notes-sync-on-exit.service
+TriggeredBy=
+Description=Sync notes to the shared folder at logout, restart and shutdown
+ActiveState=active
+SubState=exited
+FragmentPath=/home/alex/.config/systemd/user/notes-sync-on-exit.service
+DropInPaths=
+UnitFileState=enabled
+Type=oneshot
+ExecStart={ path=/bin/true ; argv[]=/bin/true ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+
+Id=snap.prompting-client.daemon.service
+Names=snap.prompting-client.daemon.service
+TriggeredBy=
+Description=Service for snap application prompting-client.daemon
+ActiveState=inactive
+SubState=dead
+FragmentPath=/etc/systemd/user/snap.prompting-client.daemon.service
+DropInPaths=/usr/lib/systemd/user/snap.prompting-client.daemon.service.d/70-gdm-skip.conf
+UnitFileState=enabled
+Type=simple
+ExecStart={ path=/usr/bin/snap ; argv[]=/usr/bin/snap run prompting-client.daemon ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+
+Id=shottool-copy-on-save.service
+Names=shottool-copy-on-save.service
+TriggeredBy=
+Description=Copy a screenshot to the clipboard when it is saved from the ShotTool editor
+ActiveState=active
+SubState=running
+FragmentPath=/home/alex/.config/systemd/user/shottool-copy-on-save.service
+DropInPaths=
+UnitFileState=enabled
+Type=simple
+ExecStart={ path=/usr/bin/python3 ; argv[]=/usr/bin/python3 -I /home/alex/.local/share/shottool-helpers/copy-on-editor-save.py ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+
+Id=extension-patch.service
+Names=extension-patch.service
+TriggeredBy=extension-patch.path
+Description=Re-apply a local patch to the Clipboard Indicator extension
+ActiveState=inactive
+SubState=dead
+FragmentPath=/home/alex/.config/systemd/user/extension-patch.service
+DropInPaths=
+UnitFileState=enabled
+Type=oneshot
+ExecStart={ path=/usr/bin/python3 ; argv[]=/usr/bin/python3 -I /home/alex/.local/share/extension-patch/patch.py /home/alex/.local/share/gnome-shell/extensions/clipboard-indicator@tudmotu.com/extension.js /home/alex/.local/share/gnome-shell/extension-updates/clipboard-indicator@tudmotu.com/extension.js ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }

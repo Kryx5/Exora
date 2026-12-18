@@ -1,0 +1,224 @@
+Id=apport-autoreport.path
+Names=apport-autoreport.path
+Triggers=apport-autoreport.service
+Description=Process error reports when automatic reporting is enabled (file watch)
+ActiveState=inactive
+FragmentPath=/usr/lib/systemd/system/apport-autoreport.path
+DropInPaths=
+UnitFileState=enabled
+Paths=/var/crash (PathChanged)
+
+Id=cups.path
+Names=cups.path
+Triggers=cups.service
+Description=CUPS Scheduler
+ActiveState=active
+FragmentPath=/usr/lib/systemd/system/cups.path
+DropInPaths=
+UnitFileState=enabled
+Paths=/var/cache/cups/org.cups.cupsd (PathExists)
+
+Id=tpm-udev.path
+Names=tpm-udev.path
+Triggers=tpm-udev.service
+Description=Handle dynamically added tpm devices
+ActiveState=inactive
+FragmentPath=/usr/lib/systemd/system/tpm-udev.path
+DropInPaths=
+UnitFileState=enabled
+Paths=/dev (PathChanged)
+
+Id=whoopsie.path
+Names=whoopsie.path
+Triggers=whoopsie.service
+Description=Start whoopsie on modification of the /var/crash directory
+ActiveState=inactive
+FragmentPath=/usr/lib/systemd/system/whoopsie.path
+DropInPaths=
+UnitFileState=disabled
+Paths=/var/crash (PathChanged)
+
+Id=anacron.timer
+Names=anacron.timer
+Triggers=anacron.service
+Description=Trigger anacron every hour
+ActiveState=active
+FragmentPath=/usr/lib/systemd/system/anacron.timer
+DropInPaths=
+UnitFileState=enabled
+TimersCalendar={ OnCalendar=*-*-* 07..23:30:00 ; next_elapse=Wed 2026-12-02 07:30:00 UTC }
+
+Id=apport-autoreport.timer
+Names=apport-autoreport.timer
+Triggers=apport-autoreport.service
+Description=Process error reports when automatic reporting is enabled (timer based)
+ActiveState=inactive
+FragmentPath=/usr/lib/systemd/system/apport-autoreport.timer
+DropInPaths=
+UnitFileState=enabled
+TimersMonotonic={ OnUnitActiveUSec=3h ; next_elapse=0 }
+TimersMonotonic={ OnStartupUSec=1h ; next_elapse=0 }
+
+Id=apt-daily-upgrade.timer
+Names=apt-daily-upgrade.timer
+Triggers=apt-daily-upgrade.service
+Description=Daily apt upgrade and clean activities
+ActiveState=active
+FragmentPath=/usr/lib/systemd/system/apt-daily-upgrade.timer
+DropInPaths=
+UnitFileState=enabled
+TimersCalendar={ OnCalendar=*-*-* 06:00:00 ; next_elapse=Wed 2026-12-02 06:00:00 UTC }
+
+Id=apt-daily.timer
+Names=apt-daily.timer
+Triggers=apt-daily.service
+Description=Daily apt download activities
+ActiveState=active
+FragmentPath=/usr/lib/systemd/system/apt-daily.timer
+DropInPaths=
+UnitFileState=enabled
+TimersCalendar={ OnCalendar=*-*-* 06,18:00:00 ; next_elapse=Wed 2026-12-02 06:00:00 UTC }
+
+Id=dpkg-db-backup.timer
+Names=dpkg-db-backup.timer
+Triggers=dpkg-db-backup.service
+Description=Daily dpkg database backup timer
+ActiveState=active
+FragmentPath=/usr/lib/systemd/system/dpkg-db-backup.timer
+DropInPaths=
+UnitFileState=enabled
+TimersCalendar={ OnCalendar=*-*-* 00:00:00 ; next_elapse=Thu 2026-12-03 00:00:00 UTC }
+
+Id=e2scrub_all.timer
+Names=e2scrub_all.timer
+Triggers=e2scrub_all.service
+Description=Periodic ext4 Online Metadata Check for All Filesystems
+ActiveState=active
+FragmentPath=/usr/lib/systemd/system/e2scrub_all.timer
+DropInPaths=
+UnitFileState=enabled
+TimersCalendar={ OnCalendar=Sun *-*-* 03:10:00 ; next_elapse=Sun 2026-12-06 03:10:00 UTC }
+
+Id=fstrim.timer
+Names=fstrim.timer
+Triggers=fstrim.service
+Description=Discard unused filesystem blocks once a week
+ActiveState=active
+FragmentPath=/usr/lib/systemd/system/fstrim.timer
+DropInPaths=
+UnitFileState=enabled
+TimersCalendar={ OnCalendar=Mon *-*-* 00:00:00 ; next_elapse=Mon 2026-12-07 00:00:00 UTC }
+
+Id=fwupd-refresh.timer
+Names=fwupd-refresh.timer
+Triggers=fwupd-refresh.service
+Description=Refresh fwupd metadata regularly
+ActiveState=active
+FragmentPath=/usr/lib/systemd/system/fwupd-refresh.timer
+DropInPaths=
+UnitFileState=enabled
+TimersCalendar={ OnCalendar=*-*-* *:00:00 ; next_elapse=Wed 2026-12-02 02:00:00 UTC }
+
+Id=logrotate.timer
+Names=logrotate.timer
+Triggers=logrotate.service
+Description=Daily rotation of log files
+ActiveState=active
+FragmentPath=/usr/lib/systemd/system/logrotate.timer
+DropInPaths=
+UnitFileState=enabled
+TimersCalendar={ OnCalendar=*-*-* 00:00:00 ; next_elapse=Thu 2026-12-03 00:00:00 UTC }
+
+Id=man-db.timer
+Names=man-db.timer
+Triggers=man-db.service
+Description=Daily man-db regeneration
+ActiveState=active
+FragmentPath=/usr/lib/systemd/system/man-db.timer
+DropInPaths=
+UnitFileState=enabled
+TimersCalendar={ OnCalendar=*-*-* 00:00:00 ; next_elapse=Wed 2026-12-02 00:29:34 UTC }
+
+Id=motd-news.timer
+Names=motd-news.timer
+Triggers=motd-news.service
+Description=Message of the Day
+ActiveState=active
+FragmentPath=/usr/lib/systemd/system/motd-news.timer
+DropInPaths=
+UnitFileState=enabled
+TimersMonotonic={ OnStartupUSec=1min ; next_elapse=1min 2.337083s }
+TimersCalendar={ OnCalendar=*-*-* 00,12:00:00 ; next_elapse=Wed 2026-12-02 00:29:34 UTC }
+
+Id=snapd.snap-repair.timer
+Names=snapd.snap-repair.timer
+Triggers=snapd.snap-repair.service
+Description=Timer to automatically fetch and run repair assertions
+ActiveState=inactive
+FragmentPath=/usr/lib/systemd/system/snapd.snap-repair.timer
+DropInPaths=
+UnitFileState=enabled
+TimersMonotonic={ OnStartupUSec=15min ; next_elapse=0 }
+TimersCalendar={ OnCalendar=*-*-* 05,11,17,23:00:00 ; next_elapse=(null) }
+
+Id=sysstat-collect.timer
+Names=sysstat-collect.timer
+Triggers=sysstat-collect.service
+Description=Run system activity accounting tool every 10 minutes
+ActiveState=active
+FragmentPath=/usr/lib/systemd/system/sysstat-collect.timer
+DropInPaths=
+UnitFileState=enabled
+TimersCalendar={ OnCalendar=*-*-* *:00/10:00 ; next_elapse=Wed 2026-12-02 01:50:00 UTC }
+
+Id=sysstat-rotate.timer
+Names=sysstat-rotate.timer
+Triggers=sysstat-rotate.service
+Description=Rotate daily system activity data file at midnight
+ActiveState=active
+FragmentPath=/usr/lib/systemd/system/sysstat-rotate.timer
+DropInPaths=
+UnitFileState=enabled
+TimersCalendar={ OnCalendar=*-*-* 00:00:00 ; next_elapse=Thu 2026-12-03 00:00:00 UTC }
+
+Id=sysstat-summary.timer
+Names=sysstat-summary.timer
+Triggers=sysstat-summary.service
+Description=Generate summary of yesterday's process accounting
+ActiveState=active
+FragmentPath=/usr/lib/systemd/system/sysstat-summary.timer
+DropInPaths=
+UnitFileState=enabled
+TimersCalendar={ OnCalendar=*-*-* 00:07:00 ; next_elapse=Thu 2026-12-03 00:07:00 UTC }
+
+Id=ua-timer.timer
+Names=ua-timer.timer
+Triggers=ua-timer.service
+Description=Ubuntu Pro Timer for running repeated jobs
+ActiveState=inactive
+FragmentPath=/usr/lib/systemd/system/ua-timer.timer
+DropInPaths=
+UnitFileState=enabled
+TimersMonotonic={ OnStartupUSec=1min ; next_elapse=0 }
+TimersMonotonic={ OnUnitActiveUSec=6h ; next_elapse=0 }
+
+Id=update-notifier-download.timer
+Names=update-notifier-download.timer
+Triggers=update-notifier-download.service
+Description=Download data for packages that failed at package install time
+ActiveState=active
+FragmentPath=/usr/lib/systemd/system/update-notifier-download.timer
+DropInPaths=
+UnitFileState=enabled
+TimersMonotonic={ OnUnitActiveUSec=1d ; next_elapse=1d 5min 6.362901s }
+TimersMonotonic={ OnStartupUSec=5min ; next_elapse=5min 2.337083s }
+
+Id=update-notifier-motd.timer
+Names=update-notifier-motd.timer
+Triggers=update-notifier-motd.service
+Description=Check to see whether there is a new version of Ubuntu available
+ActiveState=active
+FragmentPath=/usr/lib/systemd/system/update-notifier-motd.timer
+DropInPaths=
+UnitFileState=enabled
+TimersCalendar={ OnCalendar=Sun *-*-* 06:00:00 ; next_elapse=Wed 2026-12-02 00:29:34 UTC }

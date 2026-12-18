@@ -1,0 +1,85 @@
+Id=anydesk.service
+Description=AnyDesk
+ActiveState=active
+SubState=running
+FragmentPath=/etc/systemd/system/anydesk.service
+UnitFileState=enabled
+ExecStart={ path=/usr/bin/anydesk ; argv[]=/usr/bin/anydesk --service ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+
+Id=rustdesk.service
+Description=RustDesk
+ActiveState=active
+SubState=running
+FragmentPath=/usr/lib/systemd/system/rustdesk.service
+UnitFileState=enabled
+ExecStart={ path=/usr/bin/rustdesk ; argv[]=/usr/bin/rustdesk --service ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+
+Id=tailscaled.service
+Description=Tailscale node agent
+ActiveState=active
+SubState=running
+FragmentPath=/usr/lib/systemd/system/tailscaled.service
+UnitFileState=enabled
+ExecStart={ path=/usr/sbin/tailscaled ; argv[]=/usr/sbin/tailscaled --state=/var/lib/tailscale/tailscaled.state --socket=/run/tailscale/tailscaled.sock --port=${PORT} $FLAGS ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+
+Id=keyd.service
+Description=key remapping daemon
+ActiveState=active
+SubState=running
+FragmentPath=/usr/lib/systemd/system/keyd.service
+UnitFileState=enabled
+ExecStart={ path=/usr/bin/keyd.rvaiya ; argv[]=/usr/bin/keyd.rvaiya ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+
+Id=NetworkManager.service
+Description=Network Manager
+ActiveState=active
+SubState=running
+FragmentPath=/usr/lib/systemd/system/NetworkManager.service
+UnitFileState=enabled
+ExecStart={ path=/usr/sbin/NetworkManager ; argv[]=/usr/sbin/NetworkManager --no-daemon ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+
+Id=cups.service
+Description=CUPS Scheduler
+ActiveState=active
+SubState=running
+FragmentPath=/usr/lib/systemd/system/cups.service
+UnitFileState=enabled
+ExecStart={ path=/usr/sbin/cupsd ; argv[]=/usr/sbin/cupsd -l ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+
+Id=sudo.service
+Description=sudo.service
+ActiveState=inactive
+SubState=dead
+FragmentPath=/usr/lib/systemd/system/sudo.service
+UnitFileState=masked
+
+Id=cloud-config.service
+Description=Cloud-init: Config Stage
+ActiveState=inactive
+SubState=dead
+FragmentPath=/usr/lib/systemd/system/cloud-config.service
+UnitFileState=enabled
+ExecStart={ path=sh ; argv[]=sh -c echo "start" | nc -U /run/cloud-init/share/config.sock | sh ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+
+Id=snapd.service
+Description=Snap Daemon
+ActiveState=active
+SubState=running
+FragmentPath=/usr/lib/systemd/system/snapd.service
+UnitFileState=enabled
+ExecStart={ path=/usr/lib/snapd/snapd ; argv[]=/usr/lib/snapd/snapd ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+
+Id=snap.mesa-2604.component-monitor.service
+Description=Service for snap application mesa-2604.component-monitor
+ActiveState=inactive
+SubState=dead
+FragmentPath=/etc/systemd/system/snap.mesa-2604.component-monitor.service
+UnitFileState=disabled
+ExecStart={ path=/usr/bin/snap ; argv[]=/usr/bin/snap run mesa-2604.component-monitor ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+
+Id=screen-cleanup.service
+Description=screen-cleanup.service
+ActiveState=inactive
+SubState=dead
+FragmentPath=/usr/lib/systemd/system/screen-cleanup.service
+UnitFileState=masked

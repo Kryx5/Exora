@@ -1,0 +1,31 @@
+Id=pipewire.service
+Description=PipeWire Multimedia Service
+ActiveState=active
+SubState=running
+FragmentPath=/usr/lib/systemd/user/pipewire.service
+UnitFileState=enabled
+ExecStart={ path=/usr/bin/pipewire ; argv[]=/usr/bin/pipewire ; ignore_errors=no ; start_time=[Tue 2026-12-01 03:37:46 UTC] ; stop_time=[n/a] ; pid=4993 ; code=(null) ; status=0/0 }
+
+Id=shottool-copy-on-save.service
+Description=Copy a screenshot to the clipboard when it is saved from the ShotTool editor
+ActiveState=active
+SubState=running
+FragmentPath=/home/alex/.config/systemd/user/shottool-copy-on-save.service
+UnitFileState=enabled
+ExecStart={ path=/usr/bin/python3 ; argv[]=/usr/bin/python3 -I /home/alex/.local/share/shottool-helpers/copy-on-editor-save.py ; ignore_errors=no ; start_time=[Tue 2026-12-01 03:37:48 UTC] ; stop_time=[n/a] ; pid=5919 ; code=(null) ; status=0/0 }
+
+Id=snap.prompting-client.daemon.service
+Description=Service for snap application prompting-client.daemon
+ActiveState=inactive
+SubState=dead
+FragmentPath=/etc/systemd/user/snap.prompting-client.daemon.service
+UnitFileState=enabled
+ExecStart={ path=/usr/bin/snap ; argv[]=/usr/bin/snap run prompting-client.daemon ; ignore_errors=no ; start_time=[Tue 2026-12-01 03:37:46 UTC] ; stop_time=[Tue 2026-12-01 03:37:47 UTC] ; pid=4994 ; code=exited ; status=8 }
+
+Id=gnome-keyring-daemon.service
+Description=GNOME Keyring daemon
+ActiveState=active
+SubState=running
+FragmentPath=/usr/lib/systemd/user/gnome-keyring-daemon.service
+UnitFileState=enabled
+ExecStart={ path=/usr/bin/gnome-keyring-daemon ; argv[]=/usr/bin/gnome-keyring-daemon --foreground --components=pkcs11,secrets --control-directory=/run/user/1000/keyring ; ignore_errors=no ; start_time=[Tue 2026-12-01 03:37:46 UTC] ; stop_time=[n/a] ; pid=4996 ; code=(null) ; status=0/0 }

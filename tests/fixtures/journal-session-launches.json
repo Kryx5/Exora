@@ -1,0 +1,10 @@
+{"MESSAGE": "Created slice app-gnome\\x2dsession\\x2dmanager.slice - Slice /app/gnome-session-manager.", "USER_UNIT": "app-gnome\\x2dsession\\x2dmanager.slice"}
+{"MESSAGE": "Started app-gnome-notes\\x2dsync\\x2dlogin-5665.scope - Application launched by gnome-session-service.", "USER_UNIT": "app-gnome-notes\\x2dsync\\x2dlogin-5665.scope"}
+{"MESSAGE": "Started app-gnome-com.github.finefindus.eyedropper-5622.scope - Application launched by gnome-session-service.", "USER_UNIT": "app-gnome-com.github.finefindus.eyedropper-5622.scope"}
+{"MESSAGE": "Started app-gnome-tailscale\\x2dsystray-5563.scope - Application launched by gnome-session-service.", "USER_UNIT": "app-gnome-tailscale\\x2dsystray-5563.scope"}
+{"MESSAGE": "Started app-gnome-shottool-5587.scope - Application launched by gnome-session-service.", "USER_UNIT": "app-gnome-shottool-5587.scope"}
+{"MESSAGE": "Started app-shottool@run1796160572.service - ShotTool (screenshots).", "USER_UNIT": "app-shottool@run1796160572.service"}
+{"MESSAGE": "Started shottool-copy-on-save.service - Copy a screenshot to the clipboard when it is saved from the ShotTool editor.", "USER_UNIT": "shottool-copy-on-save.service"}
+{"MESSAGE": "Started shottool-editor-enter.service - Enter in the ShotTool editor saves the drawing over the screenshot and closes.", "USER_UNIT": "shottool-editor-enter.service"}
+{"MESSAGE": "Started app-flatpak-com.github.finefindus.eyedropper-3131487662.scope.", "USER_UNIT": "app-flatpak-com.github.finefindus.eyedropper-3131487662.scope"}
+{"MESSAGE": "Started app-gnome-brave\\x2dbrowser-7779.scope - Application launched by gnome-shell.", "USER_UNIT": "app-gnome-brave\\x2dbrowser-7779.scope"}

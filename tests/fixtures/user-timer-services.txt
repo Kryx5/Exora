@@ -1,0 +1,62 @@
+Id=home-backup.service
+Description=Back up the home folder to the data disk
+ActiveState=inactive
+SubState=dead
+UnitFileState=static
+ExecStart={ path=/home/alex/.local/share/home-backup/backup.sh ; argv[]=/home/alex/.local/share/home-backup/backup.sh ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+
+Id=notes-sync.service
+Description=Sync notes to the shared folder
+ActiveState=inactive
+SubState=dead
+UnitFileState=static
+ExecStart={ path=/usr/bin/python3 ; argv[]=/usr/bin/python3 -I /home/alex/.local/share/notes-sync/sync-notes.py --quiet ; ignore_errors=no ; start_time=[Wed 2026-12-02 01:47:40 UTC] ; stop_time=[Wed 2026-12-02 01:47:40 UTC] ; pid=49090 ; code=exited ; status=0 }
+
+Id=extension-patch.service
+Description=Re-apply a local patch to the Clipboard Indicator extension
+ActiveState=inactive
+SubState=dead
+UnitFileState=enabled
+ExecStart={ path=/usr/bin/python3 ; argv[]=/usr/bin/python3 -I /home/alex/.local/share/extension-patch/patch.py /home/alex/.local/share/gnome-shell/extensions/clipboard-indicator@tudmotu.com/extension.js /home/alex/.local/share/gnome-shell/extension-updates/clipboard-indicator@tudmotu.com/extension.js ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+
+Id=launchpadlib-cache-clean.service
+Description=Clean up old files in the Launchpadlib cache
+ActiveState=inactive
+SubState=dead
+UnitFileState=static
+ExecStart={ path=find ; argv[]=find /home/alex/.launchpadlib/api.launchpad.net/cache -type f -mtime +30 -delete ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+
+Id=snap.firmware-updater.firmware-notifier.service
+Description=Service for snap application firmware-updater.firmware-notifier
+ActiveState=inactive
+SubState=dead
+UnitFileState=static
+ExecStart={ path=/usr/bin/snap ; argv[]=/usr/bin/snap run --timer=00:00-24:00/8 firmware-updater.firmware-notifier ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+
+Id=systemd-tmpfiles-clean.service
+Description=Cleanup of User's Temporary Files and Directories
+ActiveState=inactive
+SubState=dead
+UnitFileState=static
+ExecStart={ path=systemd-tmpfiles ; argv[]=systemd-tmpfiles --user --clean ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+
+Id=ubuntu-insights-collect.service
+Description="Collect platform report using Ubuntu Insights while respecting consent"
+ActiveState=inactive
+SubState=dead
+UnitFileState=indirect
+ExecStart={ path=/usr/bin/ubuntu-insights ; argv[]=/usr/bin/ubuntu-insights collect -p=2629743 ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+
+Id=ubuntu-insights-upload.service
+Description="Upload collected and matured platform reports using Ubuntu Insights while respecting consent"
+ActiveState=inactive
+SubState=dead
+UnitFileState=indirect
+ExecStart={ path=/usr/bin/ubuntu-insights ; argv[]=/usr/bin/ubuntu-insights upload -r ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+
+Id=ubuntu-report.service
+Description=Ubuntu report sends pending metrics data
+ActiveState=inactive
+SubState=dead
+UnitFileState=static
+ExecStart={ path=/usr/bin/ubuntu-report ; argv[]=/usr/bin/ubuntu-report service ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }

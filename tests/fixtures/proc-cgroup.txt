@@ -1,0 +1,3 @@
+0::/user.slice/user-1000.slice/user@1000.service/app.slice/app-gnome-tailscale\x2dsystray-5563.scope
+0::/user.slice/user-1000.slice/user@1000.service/app.slice/app-app\x2dshottool.slice/app-shottool@run1796160572.service
+0::/user.slice/user-1000.slice/user@1000.service/app.slice/shottool-copy-on-save.service

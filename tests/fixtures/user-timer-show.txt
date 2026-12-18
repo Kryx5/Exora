@@ -1,0 +1,101 @@
+Id=extension-patch.path
+Names=extension-patch.path
+Triggers=extension-patch.service
+Description=Re-apply the local patch when Ubuntu downloads an update of the Clipboard Indicator extension
+ActiveState=active
+FragmentPath=/home/alex/.config/systemd/user/extension-patch.path
+DropInPaths=
+UnitFileState=enabled
+Paths=/home/alex/.local/share/gnome-shell/extension-updates/clipboard-indicator@tudmotu.com/extension.js (PathChanged)
+
+Id=ubuntu-report.path
+Names=ubuntu-report.path
+Triggers=ubuntu-report.service
+Description=Pending report trigger for Ubuntu Report
+ActiveState=active
+FragmentPath=/usr/lib/systemd/user/ubuntu-report.path
+DropInPaths=
+UnitFileState=enabled
+Paths=/home/alex/.cache/ubuntu-report/pending (PathExists)
+
+Id=home-backup.timer
+Names=home-backup.timer
+Triggers=home-backup.service
+Description=Back up the home folder once a day (catches up at the next login if the laptop was off)
+ActiveState=active
+FragmentPath=/home/alex/.config/systemd/user/home-backup.timer
+DropInPaths=
+UnitFileState=enabled
+TimersCalendar={ OnCalendar=*-*-* 00:00:00 ; next_elapse=Thu 2026-12-03 00:00:00 UTC }
+
+Id=notes-sync.timer
+Names=notes-sync.timer
+Triggers=notes-sync.service
+Description=Sync notes to the shared folder every 2 minutes
+ActiveState=active
+FragmentPath=/home/alex/.config/systemd/user/notes-sync.timer
+DropInPaths=
+UnitFileState=enabled
+TimersMonotonic={ OnUnitActiveUSec=2min ; next_elapse=1h 20min 8.837663s }
+TimersMonotonic={ OnStartupUSec=1min ; next_elapse=1min 11.382332s }
+
+Id=launchpadlib-cache-clean.timer
+Names=launchpadlib-cache-clean.timer
+Triggers=launchpadlib-cache-clean.service
+Description=Clean up old files in the Launchpadlib cache
+ActiveState=active
+FragmentPath=/usr/lib/systemd/user/launchpadlib-cache-clean.timer
+DropInPaths=
+UnitFileState=enabled
+TimersMonotonic={ OnUnitActiveUSec=1d ; next_elapse=1d 5min 11.835454s }
+TimersMonotonic={ OnStartupUSec=5min ; next_elapse=5min 11.382332s }
+
+Id=snap.firmware-updater.firmware-notifier.timer
+Names=snap.firmware-updater.firmware-notifier.timer
+Triggers=snap.firmware-updater.firmware-notifier.service
+Description=Timer firmware-notifier for snap application firmware-updater.firmware-notifier
+ActiveState=active
+FragmentPath=/etc/systemd/user/snap.firmware-updater.firmware-notifier.timer
+DropInPaths=
+UnitFileState=enabled
+TimersCalendar={ OnCalendar=*-*-* 21:00:00 ; next_elapse=Wed 2026-12-02 21:00:00 UTC }
+TimersCalendar={ OnCalendar=*-*-* 18:00:00 ; next_elapse=Wed 2026-12-02 18:00:00 UTC }
+TimersCalendar={ OnCalendar=*-*-* 15:00:00 ; next_elapse=Wed 2026-12-02 15:00:00 UTC }
+TimersCalendar={ OnCalendar=*-*-* 12:00:00 ; next_elapse=Wed 2026-12-02 12:00:00 UTC }
+TimersCalendar={ OnCalendar=*-*-* 09:00:00 ; next_elapse=Wed 2026-12-02 09:00:00 UTC }
+TimersCalendar={ OnCalendar=*-*-* 06:00:00 ; next_elapse=Wed 2026-12-02 06:00:00 UTC }
+TimersCalendar={ OnCalendar=*-*-* 03:00:00 ; next_elapse=Wed 2026-12-02 03:00:00 UTC }
+TimersCalendar={ OnCalendar=*-*-* 00:00:00 ; next_elapse=Thu 2026-12-03 00:00:00 UTC }
+
+Id=systemd-tmpfiles-clean.timer
+Names=systemd-tmpfiles-clean.timer
+Triggers=systemd-tmpfiles-clean.service
+Description=Daily Cleanup of User's Temporary Directories
+ActiveState=inactive
+FragmentPath=/usr/lib/systemd/user/systemd-tmpfiles-clean.timer
+DropInPaths=
+UnitFileState=disabled
+TimersMonotonic={ OnUnitActiveUSec=1d ; next_elapse=0 }
+TimersMonotonic={ OnStartupUSec=5min ; next_elapse=0 }
+
+Id=ubuntu-insights-collect.timer
+Names=ubuntu-insights-collect.timer
+Triggers=ubuntu-insights-collect.service
+Description="Run Ubuntu-Insights collect 5 mins after boot and every month relative to the activation time"
+ActiveState=active
+FragmentPath=/usr/lib/systemd/user/ubuntu-insights-collect.timer
+DropInPaths=
+UnitFileState=enabled
+TimersMonotonic={ OnUnitActiveUSec=1month ; next_elapse=1month 5min 6.365052s }
+TimersMonotonic={ OnBootUSec=5min ; next_elapse=5min }
+
+Id=ubuntu-insights-upload.timer
+Names=ubuntu-insights-upload.timer
+Triggers=ubuntu-insights-upload.service
+Description="Run Ubuntu-Insights upload 8 mins after boot and every week relative to the activation time"
+ActiveState=active
+FragmentPath=/usr/lib/systemd/user/ubuntu-insights-upload.timer
+DropInPaths=
+UnitFileState=enabled
+TimersMonotonic={ OnUnitActiveUSec=1w ; next_elapse=1w 8min 87.428ms }
+TimersMonotonic={ OnBootUSec=8min ; next_elapse=8min }

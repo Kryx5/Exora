@@ -1,0 +1,5 @@
+cups-daemon: /usr/lib/systemd/system/cups.service
+tailscale: /lib/systemd/system/tailscaled.service
+input-remapper-daemon: /etc/xdg/autostart/input-remapper-autoload.desktop
+update-notifier: /etc/xdg/autostart/update-notifier.desktop
+dpkg: /usr/bin/dpkg
